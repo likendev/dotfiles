@@ -4,3 +4,5 @@
 **/.zcompdump*
 **/.DS_Store
 **/zed/prompts
+**/.zsh_sessions
+*.bak
