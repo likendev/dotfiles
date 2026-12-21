@@ -1,15 +1,9 @@
-# p10k instant prompt: keep at top
-if [[ -r "${XDG_CACHE_HOME}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 # oh-my-zsh
 export ZSH="$ZDOTDIR/ohmyzsh"
 export HISTFILE="$XDG_STATE_HOME/zsh/history"
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME=""  # prompt comes from starship (bottom of file)
 plugins=(git zsh-autosuggestions zsh-syntax-highlighting)  # syntax-highlighting must be last
 source $ZSH/oh-my-zsh.sh
-[[ -f $ZDOTDIR/.p10k.zsh ]] && source $ZDOTDIR/.p10k.zsh
 
 # editor + aliases
 export EDITOR=nvim VISUAL=nvim
@@ -26,3 +20,4 @@ path=(~/.local/bin $PNPM_HOME $path)
 # tools
 eval "$(fnm env --use-on-cd)"
 export GPG_TTY=$TTY
+eval "$(starship init zsh)"
